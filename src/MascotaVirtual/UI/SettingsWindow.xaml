@@ -1,0 +1,275 @@
+<Window x:Class="MascotaVirtual.UI.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Configuración — Mascota Virtual Windows"
+        Width="760"
+        Height="620"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize"
+        Background="#F6F7FB">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TabControl Grid.Row="0" Background="White" BorderBrush="#D0D5E2">
+            <!-- TAB 1: PERSONAJES -->
+            <TabItem Header="🎭 Personajes">
+                <Grid Margin="14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="260"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0" Margin="0,0,14,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Mascotas disponibles (10 clásicas):" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <ListBox x:Name="CharactersListBox" Grid.Row="1" SelectionChanged="CharactersListBox_SelectionChanged"/>
+                        <Button Grid.Row="2" Content="Importar carpeta de personaje..." Margin="0,8,0,0" Padding="8,6"
+                                Click="ImportCharacterButton_Click"/>
+                    </Grid>
+
+                    <StackPanel Grid.Column="1">
+                        <Border Background="#F9FAFD" BorderBrush="#DCE1EE" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Background="#FFFDF0" BorderBrush="#DDD3A6" BorderThickness="1" CornerRadius="8" Width="108" Height="108">
+                                    <Image x:Name="CharacterPreviewImage" Stretch="Uniform" Margin="6"/>
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock x:Name="CharacterNameText" FontSize="18" FontWeight="Bold" Foreground="#1E2C4A"/>
+                                    <TextBlock x:Name="CharacterTaglineText" TextWrapping="Wrap" Foreground="#525C75" Margin="0,4,0,6"/>
+                                    <TextBlock x:Name="CharacterStatsText" FontSize="11.5" Foreground="#6F7891"/>
+                                    <TextBlock x:Name="CharacterVoiceInfoText" TextWrapping="Wrap" FontSize="11.5" Foreground="#2C528C" FontWeight="SemiBold" Margin="0,6,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <TextBlock Text="Tamaño de la mascota en pantalla:" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <Slider x:Name="ScaleSlider" Minimum="0.75" Maximum="2.0" TickFrequency="0.1" IsSnapToTickEnabled="True"
+                                    Width="260" ValueChanged="ScaleSlider_ValueChanged"/>
+                            <TextBlock x:Name="ScaleValueText" Margin="10,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                        </StackPanel>
+
+                        <TextBlock Text="Estilo retro de la ventana de diálogo:" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="BubbleThemeComboBox" Width="300" HorizontalAlignment="Left" Margin="0,0,0,12"/>
+
+                        <CheckBox x:Name="AlwaysOnTopCheckBox"
+                                  Content="📌 Mantener la mascota siempre encima de otras aplicaciones"
+                                  FontWeight="SemiBold"
+                                  Margin="0,0,0,8"/>
+
+                        <CheckBox x:Name="SoundEffectsCheckBox"
+                                  Content="Reproducir efectos de sonido clásicos (.mp3) de las animaciones"
+                                  Margin="0,0,0,8"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 2: INICIO Y HÁBITOS -->
+            <TabItem Header="🚀 Inicio y Hábitos">
+                <Grid Margin="14">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                        <CheckBox x:Name="StartWithWindowsCheckBox"
+                                  Content="Iniciar Mascota Virtual automáticamente al encender Windows"
+                                  Margin="0,0,0,6"/>
+                        <CheckBox x:Name="StartupSuggestionsCheckBox"
+                                  Content="Sugerir en ventana de diálogo las apps que más uso al encender el PC"
+                                  Margin="0,0,0,8"/>
+                        <Button Content="📌 Crear acceso directo en el Escritorio"
+                                HorizontalAlignment="Left"
+                                Padding="10,5"
+                                Click="CreateDesktopShortcut_Click"/>
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="1"
+                               Text="Aplicaciones aprendidas (puedes fijar favoritas para el inicio o ignorarlas):"
+                               FontWeight="SemiBold" Margin="0,4,0,6"/>
+
+                    <DataGrid x:Name="HabitsGrid"
+                              Grid.Row="2"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Aplicación" Binding="{Binding DisplayName}" IsReadOnly="True" Width="*"/>
+                            <DataGridTextColumn Header="Inicios" Binding="{Binding StartupLaunchCount}" IsReadOnly="True" Width="65"/>
+                            <DataGridTextColumn Header="Sesiones" Binding="{Binding TotalSessions}" IsReadOnly="True" Width="75"/>
+                            <DataGridCheckBoxColumn Header="Fijar inicio" Binding="{Binding IsPinnedStartup, UpdateSourceTrigger=PropertyChanged}" Width="85"/>
+                            <DataGridCheckBoxColumn Header="Ignorar" Binding="{Binding IsIgnored, UpdateSourceTrigger=PropertyChanged}" Width="75"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Content="Probar sugerencia de inicio ahora" Padding="10,6" Click="TestStartupSuggestion_Click"/>
+                        <Button Content="Restablecer historial" Padding="10,6" Margin="10,0,0,0" Click="ResetHabits_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 3: MÚSICA -->
+            <TabItem Header="🎵 Música">
+                <StackPanel Margin="14">
+                    <TextBlock Text="Plataforma de música predeterminada:" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <ComboBox x:Name="MusicProviderCombo" Width="260" HorizontalAlignment="Left" Margin="0,0,0,12"/>
+
+                    <CheckBox x:Name="ProactiveMusicCheckBox"
+                              Content="Sugerir música proactivamente según tus horarios de escucha o sesiones largas de trabajo"
+                              Margin="0,0,0,14"/>
+
+                    <TextBlock Text="Búsquedas rápidas personalizadas por estado de ánimo:" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="140"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="🎧 Lo-Fi / Enfoque:" VerticalAlignment="Center" Margin="0,4"/>
+                        <TextBox x:Name="MoodLofiBox" Grid.Row="0" Grid.Column="1" Margin="0,4" Padding="5"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="⚡ Energía:" VerticalAlignment="Center" Margin="0,4"/>
+                        <TextBox x:Name="MoodEnergyBox" Grid.Row="1" Grid.Column="1" Margin="0,4" Padding="5"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="🌙 Chill:" VerticalAlignment="Center" Margin="0,4"/>
+                        <TextBox x:Name="MoodChillBox" Grid.Row="2" Grid.Column="1" Margin="0,4" Padding="5"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="🔥 Hits:" VerticalAlignment="Center" Margin="0,4"/>
+                        <TextBox x:Name="MoodHitsBox" Grid.Row="3" Grid.Column="1" Margin="0,4" Padding="5"/>
+                    </Grid>
+
+                    <TextBlock Text="Probar apertura de plataformas:" FontWeight="SemiBold" Margin="0,4,0,6"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Abrir Spotify" Padding="10,6" Click="TestSpotify_Click"/>
+                        <Button Content="Abrir Apple Music" Padding="10,6" Margin="8,0,0,0" Click="TestAppleMusic_Click"/>
+                        <Button Content="Abrir YouTube Music" Padding="10,6" Margin="8,0,0,0" Click="TestYouTubeMusic_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+
+            <!-- TAB 4: VOZ E IA -->
+            <TabItem Header="🗣 Voz e IA">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="14">
+                        <CheckBox x:Name="EnableTtsCheckBox" Content="Habilitar voz hablada (Neural + Local Windows 11 + SAPI)" FontWeight="SemiBold" Margin="0,0,0,8"/>
+
+                        <TextBlock Text="Voz (🖥 Locales Windows 11, 🎭 Estilos de personaje, 🌐 Google Web, 🤖 SAPI Clásico):" FontWeight="SemiBold" Margin="0,0,0,2"/>
+                        <TextBlock x:Name="VoiceCharacterContextText" FontSize="11.5" Foreground="#2C528C" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <ComboBox x:Name="VoiceComboBox" Width="320"/>
+                            <Button Content="🔊 Probar voz" Padding="9,5" Margin="6,0,0,0" Click="TestVoice_Click"/>
+                            <Button x:Name="ResetCharacterVoiceButton" Content="↩ Por defecto" Padding="9,5" Margin="6,0,0,0" ToolTip="Volver a la voz única por defecto de esta mascota" Click="ResetCharacterVoice_Click"/>
+                            <Button Content="➕ Más voces" Padding="9,5" Margin="6,0,0,0" ToolTip="Abrir configuración de voz de Windows 11 para descargar más paquetes" Click="InstallMoreVoices_Click"/>
+                        </StackPanel>
+
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="135"/>
+                                <ColumnDefinition Width="220"/>
+                                <ColumnDefinition Width="50"/>
+                                <ColumnDefinition Width="135"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Velocidad (-6 a 6):" VerticalAlignment="Center"/>
+                            <Slider x:Name="RateSlider" Grid.Row="0" Grid.Column="1" Minimum="-6" Maximum="6" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,4"/>
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding ElementName=RateSlider, Path=Value}" VerticalAlignment="Center" Margin="6,0"/>
+
+                            <TextBlock Grid.Row="0" Grid.Column="3" Text="Tono / Pitch (-20 a 20):" VerticalAlignment="Center"/>
+                            <StackPanel Grid.Row="0" Grid.Column="4" Orientation="Horizontal">
+                                <Slider x:Name="PitchSlider" Width="110" Minimum="-20" Maximum="20" TickFrequency="2" IsSnapToTickEnabled="True" Margin="0,4"/>
+                                <TextBlock Text="{Binding ElementName=PitchSlider, Path=Value}" VerticalAlignment="Center" Margin="6,0"/>
+                            </StackPanel>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Volumen (0 a 100):" VerticalAlignment="Center"/>
+                            <Slider x:Name="VolumeSlider" Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Margin="0,4"/>
+                            <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding ElementName=VolumeSlider, Path=Value}" VerticalAlignment="Center" Margin="6,0"/>
+                        </Grid>
+
+                        <CheckBox x:Name="CharacterVoicePresetsCheckBox"
+                                  Content="Dar a cada mascota su propia voz única por defecto (puedes cambiarla individualmente arriba)"
+                                  Margin="0,0,0,6"/>
+
+                        <CheckBox x:Name="FullscreenDndCheckBox"
+                                  Content="Silenciar avisos automáticos y no superponer durante juegos o videos en pantalla completa"
+                                  Margin="0,0,0,12"/>
+
+                        <Separator Margin="0,0,0,10"/>
+
+                        <CheckBox x:Name="LlmEnabledCheckBox"
+                                  Content="Cerebro de IA activo para responder preguntas y conversar"
+                                  FontWeight="SemiBold"
+                                  Margin="0,0,0,8"/>
+
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Proveedor IA:" VerticalAlignment="Center" Margin="0,4"/>
+                            <ComboBox x:Name="AiPresetComboBox" Grid.Row="0" Grid.Column="1" Margin="0,4" SelectionChanged="AiPresetComboBox_SelectionChanged"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Endpoint URL:" VerticalAlignment="Center" Margin="0,4"/>
+                            <TextBox x:Name="LlmEndpointBox" Grid.Row="1" Grid.Column="1" Margin="0,4" Padding="5"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Modelo:" VerticalAlignment="Center" Margin="0,4"/>
+                            <TextBox x:Name="LlmModelBox" Grid.Row="2" Grid.Column="1" Margin="0,4" Padding="5"/>
+
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="API Key (si aplica):" VerticalAlignment="Center" Margin="0,4"/>
+                            <TextBox x:Name="LlmApiKeyBox" Grid.Row="3" Grid.Column="1" Margin="0,4" Padding="5"/>
+                        </Grid>
+
+                        <TextBlock x:Name="AiPresetHelpText" FontSize="11.5" Foreground="#5A637A" TextWrapping="Wrap" Margin="0,2,0,8"/>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="TestAiButton" Content="🤖 Probar conexión IA" Padding="10,5" Click="TestAiButton_Click"/>
+                            <Button x:Name="DetectOllamaButton" Content="🔍 Detectar Ollama local" Padding="10,5" Margin="8,0,0,0" Click="DetectOllamaButton_Click"/>
+                            <Button x:Name="GetAiKeyButton" Content="🔑 Obtener API Key / Descargar" Padding="10,5" Margin="8,0,0,0" Click="GetAiKeyButton_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <!-- Footer -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Cancelar" Padding="14,7" Click="Cancel_Click"/>
+            <Button Content="Guardar y aplicar" Padding="14,7" Margin="8,0,0,0"
+                    Background="#2C528C" Foreground="White" FontWeight="SemiBold" BorderThickness="0"
+                    Click="Save_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

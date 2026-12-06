@@ -1,0 +1,21 @@
+# .NET / Visual Studio / Rider
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+publish/
+artifacts/
+
+# Windows shortcuts & OS noise (contain machine-specific paths)
+*.lnk
+Thumbs.db
+Desktop.ini
+
+# Classic character sprites & sounds (copyrighted assets; users download locally via scripts/download-characters.ps1)
+assets/characters/
+!assets/app.ico

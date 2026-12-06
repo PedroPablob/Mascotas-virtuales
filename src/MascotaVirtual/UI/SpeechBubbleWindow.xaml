@@ -1,0 +1,284 @@
+<Window x:Class="MascotaVirtual.UI.SpeechBubbleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Diálogo de Mascota"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        Width="390"
+        SizeToContent="Height">
+
+    <Window.Resources>
+        <Style x:Key="HeaderIconButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#EEF4FF"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="5,2"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#44FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PillButton" TargetType="Button">
+            <Setter Property="Background" Value="#EFE8C8"/>
+            <Setter Property="Foreground" Value="#2D2A22"/>
+            <Setter Property="BorderBrush" Value="#B9AE7E"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="9,4"/>
+            <Setter Property="Margin" Value="0,0,6,6"/>
+            <Setter Property="FontSize" Value="11.8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.86"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#2C528C"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.88"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border x:Name="OuterBorder"
+                Grid.Row="0"
+                Background="#FFFDF0"
+                BorderBrush="#464133"
+                BorderThickness="1.5"
+                CornerRadius="12">
+            <Border.Effect>
+                <DropShadowEffect Color="#55000000" BlurRadius="12" ShadowDepth="3" Opacity="0.35"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <Border x:Name="HeaderBorder" Grid.Row="0" Background="#2C528C" CornerRadius="10,10,0,0" Padding="10,6">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock x:Name="CharacterTitleText"
+                                       Text="Clippy"
+                                       Foreground="White"
+                                       FontWeight="Bold"
+                                       FontSize="13.5"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock x:Name="CharacterBadgeText"
+                                       Text=" • Asistente"
+                                       Foreground="#C8DCFF"
+                                       FontSize="11.2"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Button x:Name="HomeMenuButton" Content="🏠" ToolTip="Menú de preguntas rápidas"
+                                    Style="{StaticResource HeaderIconButton}" Click="HomeMenuButton_Click"/>
+                            <Button x:Name="ThemeButton" Content="🎨" ToolTip="Cambiar estilo retro del globo"
+                                    Style="{StaticResource HeaderIconButton}" Click="ThemeButton_Click"/>
+                            <Button x:Name="PinTopmostButton" Content="📌" ToolTip="Siempre encima: Activado (clic para desactivar)"
+                                    Style="{StaticResource HeaderIconButton}" Click="PinTopmostButton_Click"/>
+                            <Button x:Name="MuteButton" Content="🔊" ToolTip="Silenciar / Activar voz"
+                                    Style="{StaticResource HeaderIconButton}" Click="MuteButton_Click"/>
+                            <Button x:Name="MusicHeaderButton" Content="🎵" ToolTip="Panel de música"
+                                    Style="{StaticResource HeaderIconButton}" Click="MusicHeaderButton_Click"/>
+                            <Button x:Name="SettingsHeaderButton" Content="⚙" ToolTip="Configuración"
+                                    Style="{StaticResource HeaderIconButton}" Click="SettingsHeaderButton_Click"/>
+                            <Button x:Name="CloseHeaderButton" Content="✕" ToolTip="Cerrar globo"
+                                    Style="{StaticResource HeaderIconButton}" Click="CloseHeaderButton_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Live Now Playing Mini-Bar -->
+                <Border x:Name="NowPlayingBar"
+                        Grid.Row="1"
+                        Background="#F2EBC9"
+                        BorderBrush="#D8CE9B"
+                        BorderThickness="0,0,0,1"
+                        Padding="10,5"
+                        Visibility="Collapsed">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock x:Name="NowPlayingText"
+                                   Text="♪ Reproduciendo..."
+                                   Foreground="#2F2B20"
+                                   FontSize="11.5"
+                                   FontWeight="SemiBold"
+                                   TextTrimming="CharacterEllipsis"
+                                   VerticalAlignment="Center"/>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="6,0,0,0">
+                            <Button x:Name="PrevTrackBtn" Content="⏮" Padding="5,1" Margin="1,0" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="PrevTrack_Click"/>
+                            <Button x:Name="PlayPauseBtn" Content="⏯" Padding="5,1" Margin="1,0" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="PlayPause_Click"/>
+                            <Button x:Name="NextTrackBtn" Content="⏭" Padding="5,1" Margin="1,0" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="NextTrack_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Active Timer Live Countdown Bar -->
+                <Border x:Name="ActiveTimerBar"
+                        Grid.Row="2"
+                        Background="#EFE8C8"
+                        BorderBrush="#D8CE9B"
+                        BorderThickness="0,0,0,1"
+                        Padding="10,4"
+                        Visibility="Collapsed">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock x:Name="ActiveTimerText"
+                                   Text="⏱ Temporizador — 00:00"
+                                   Foreground="#2F2B20"
+                                   FontSize="11.5"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"/>
+
+                        <Button x:Name="CancelTimerBtn"
+                                Grid.Column="1"
+                                Content="✕"
+                                ToolTip="Cancelar temporizador"
+                                Padding="6,1"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="CancelTimer_Click"/>
+                    </Grid>
+                </Border>
+
+                <!-- Main Message -->
+                <ScrollViewer Grid.Row="3" MaxHeight="160" VerticalScrollBarVisibility="Auto" Padding="12,10,12,6">
+                    <TextBlock x:Name="MessageText"
+                               Text="¡Hola! ¿En qué te puedo ayudar hoy?"
+                               TextWrapping="Wrap"
+                               Foreground="#222019"
+                               FontSize="13.2"
+                               LineHeight="19"/>
+                </ScrollViewer>
+
+                <!-- Dynamic Interactive Card Host -->
+                <Border x:Name="CardHost"
+                        Grid.Row="4"
+                        Margin="10,2,10,8"
+                        Visibility="Collapsed"/>
+
+                <!-- Command Input Bar -->
+                <Border x:Name="InputBarBorder"
+                        Grid.Row="5"
+                        Background="#F5EED2"
+                        BorderBrush="#DDD3A6"
+                        BorderThickness="0,1,0,0"
+                        CornerRadius="0,0,10,10"
+                        Padding="8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox x:Name="InputBox"
+                                 Grid.Column="0"
+                                 Padding="8,5"
+                                 FontSize="12.5"
+                                 Background="White"
+                                 Foreground="#1F1D18"
+                                 BorderBrush="#BFB488"
+                                 BorderThickness="1"
+                                 VerticalContentAlignment="Center"
+                                 KeyDown="InputBox_KeyDown"/>
+
+                        <Button x:Name="SendButton"
+                                Grid.Column="1"
+                                Content="Enviar"
+                                Margin="6,0,0,0"
+                                Style="{StaticResource PrimaryButton}"
+                                Click="SendButton_Click"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Speech tail pointing down-right toward mascot -->
+        <Polygon x:Name="BubbleTail"
+                 Grid.Row="1"
+                 HorizontalAlignment="Right"
+                 Margin="0,-1,38,0"
+                 Points="0,0 18,0 16,14"
+                 Fill="#F5EED2"
+                 Stroke="#464133"
+                 StrokeThickness="1.5"/>
+    </Grid>
+</Window>
