@@ -24,20 +24,6 @@ Un proyecto moderno en **C# / WPF (.NET 10)** que rescata y mejora a los clásic
 
 ---
 
-## Las 10 mascotas y sus voces por defecto
-
-| Personaje | Voz por defecto | Personalidad vocal |
-| :--- | :--- | :--- |
-| **Clippy** | Microsoft Laura (rápida, tono `+10`) | Ágil, clara y amigable estilo asistente de oficina |
-| **Bonzi** | Microsoft Pablo (pausada, tono `-22`) | Grave, profunda y bromista de gorila carismático |
-| **Merlin** | Microsoft Pablo (lenta, tono `-15`) | Masculina pausada y solemne de mago sabio |
-| **Peedy** | Microsoft Laura (rápida, tono `+24`) | Aguda, rápida y chispeante como un loro parlanchín |
-| **Rover** | Microsoft Pablo (rápida, tono `+16`) | Juvenil, brillante y energética de perrito explorador |
-| **Genie** | Google Español México (ritmo `+1`, tono `-6`) | Acento latino expresivo y teatral de genio ingenioso |
-| **Links** | Microsoft Helena (calmada, tono `+8`) | Femenina serena, elegante y curiosa de gato atento |
-| **Rocky** | Microsoft Pablo (dinámica, tono `-8`) | Firme, enérgica y optimista de perro leal |
-| **F1** | Microsoft Helena SAPI Clásico (ritmo `+2`, tono `+6`) | Timbre sintético retro perfecto para un robot |
-| **Genius** | Google Español España (pausada, tono `-10`) | Articulada, clara y académica de científico |
 
 ---
 
