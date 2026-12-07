@@ -1,12 +1,12 @@
 # Mascota Virtual para Windows 11
 
+
 [![.NET 10](https://img.shields.io/badge/.NET-10.0%20WPF-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
 [![Windows 11](https://img.shields.io/badge/Windows-11-0078D4?logo=windows)](https://www.microsoft.com/windows)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Un proyecto moderno en **C# / WPF (.NET 10)** que rescata y mejora a los clásicos asistentes virtuales de escritorio de Microsoft Agent y BonziBUDDY (**Clippy, Bonzi, Merlin, Peedy, Rover, Genie, Links, Rocky, F1 y Genius**) para hacerlos realmente útiles en el Windows actual.
 
-> **100 % limpio, open-source y libre de adware.**
 
 ---
 
