@@ -1,3 +1,72 @@
+# Virtual Pet for Windows 11
+
+
+[![.NET 10](https://img.shields.io/badge/.NET-10.0%20WPF-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
+[![Windows 11](https://img.shields.io/badge/Windows-11-0078D4?logo=windows)](https://www.microsoft.com/windows)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+A modern project built in **C# / WPF (.NET 10)** that revives and enhances classic desktop virtual assistants—such as those from Microsoft Agent and BonziBUDDY (**Clippy, Bonzi, Merlin, Peedy, Rover, Genie, Links, Rocky, F1, and Genius**)—making them genuinely useful for today’s Windows environment.
+
+
+---
+
+## Key Features
+
+- **All 10 classic characters:** Includes a multi-layer engine (`overlayCount`), branching logic, idle animations, and `.mp3` sound effects.
+- **Startup habit tracking:** Learns which applications you use when starting Windows and suggests opening them with a single click via the speech bubble (you can pin favorites or ignore apps you don’t want).
+- **Music control and integration:** Search for and play music on **Spotify**, **Apple Music**, and **YouTube Music**. Features a live "Now Playing" bar via the Windows Media Session API (`⏮`, `⏯`, `⏭`) and suggests music based on your schedule and work rhythm.
+- **Ready-to-use AI brain:** Works out of the box—no API keys required (*free to use*)—featuring conversation memory, quick mathematical calculations, and integration with Wikipedia/DuckDuckGo. Also includes presets for **local Ollama**, **Google Gemini**, **Groq**, and **OpenAI**, accessible under *Settings → Voice & AI*. - **Unique voice for each pet:** Each of the 10 characters comes with a distinct default voice, rhythm, and tone (utilizing Windows 11 OneCore local voices, Google TTS, and classic SAPI). You can customize each pet individually or apply a global voice setting.
+- **5 retro dialog window styles:** Switch on the fly between **Office 97**, **Windows 98/2000**, **Windows XP Luna**, **Retro Y2K Purple**, and **Retro CRT Terminal**.
+- **Live countdown timers:** Supports natural language input (e.g., *"set a 3-minute timer,"* *"remind me in 45 seconds,"* or *"pomodoro"*); includes a quick-access panel and a live status bar.
+- **Smart Windows 11 app launching:** Easily locate and launch modern apps from `shell:AppsFolder` (such as Steam, Discord, WhatsApp, Apple Music, VS Code, Calculator, etc.), the Start Menu, your desktop, or the Windows Registry.
+- **"Always on top" with user-friendly behavior:** Use the **`📌`** button to keep the pet on top of other windows; it will automatically hide when you are playing games or watching videos in full-screen mode.
+
+---
+
+
+---
+
+## Installation and Usage
+
+### Option A: Direct Download (GitHub Releases)
+1. Download the `.zip` file from the **Releases** tab.
+2. Extract the contents to a folder and run `MascotaVirtual.exe`.
+3. Upon the first launch, the app will ask if you would like to automatically download the 10 classic characters (you can also run `scripts/download-characters.ps1` manually).
+
+### Option B: Build from Source Code
+Requirements: Windows 10/11 and the [.NET 10 SDK](https://dotnet.microsoft.com/download). ```powershell
+# 1. Download the 10 classic characters locally
+powershell -ExecutionPolicy Bypass -File scripts/download-characters.ps1
+
+# 2. Build and run
+dotnet run --project src/MascotaVirtual -c Release
+
+# 3. (Optional) Create direct launchers (.bat files and .lnk shortcuts)
+powershell -ExecutionPolicy Bypass -File scripts/create-launchers.ps1
+```
+
+### Automated tests
+
+```powershell
+dotnet test MascotaVirtual.sln -c Release
+```
+
+---
+
+## Legal Notice / Disclaimer
+
+This repository contains **only the source code for the modern engine, the interface, and the local download scripts**, licensed under the MIT License.
+
+- The classic sprites, animations, and sound effects for characters such as **Clippy, Merlin, Peedy, Rover, Genie, Links, Rocky, F1, Genius**, and **Bonzi** belong to their respective copyright holders (Microsoft Corporation / Bonzi Software) and **are neither distributed nor hosted in this repository**.
+- The `scripts/download-characters.ps1` script downloads these assets solely to the user's local machine from public preservation repositories (e.g., `smore-inc/clippy.js`); alternatively, users may import their own custom character packs.
+- This is an independent, non-profit project with no official affiliation with Microsoft or Bonzi Software.
+
+---
+
+## Credits
+
+Created by **Pedro Pablo**
+📸 Instagram: [@ciantastico](https://www.instagram.com/ciantastico/)
 # Mascota Virtual para Windows 11
 
 
@@ -68,5 +137,5 @@ Este repositorio contiene **únicamente el código fuente del motor moderno, la 
 
 ## Créditos
 
-Hecho por **@ciantastico**  
+Hecho por **Pedro Pablo**  
 📸 Instagram: [@ciantastico](https://www.instagram.com/ciantastico/)
